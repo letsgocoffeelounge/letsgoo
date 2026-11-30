@@ -2,7 +2,6 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="description" content="LET’S GO Кофейня — в студии танцев Let’s Go. Закажи кофе, чай и лимонад с телефона и забери после занятия.">
 <meta name="theme-color" content="#17573a">
 <link rel="manifest" href="manifest.webmanifest?v=2">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
@@ -646,9 +645,7 @@ const CC={"Новинки":"#c26a0e","Кофе":"#a85a2a","Холодный ко
 // ===== Часы приёма заказов (по Москве; поменять можно здесь) =====
 const ORDER_FROM=16*60,ORDER_TO=20*60,ORDER_DAYS=[1,2,3,4,5];   // 0 = воскресенье … 6 = суббота
 function mskNow(){const d=new Date(Date.now()+3*3600e3);return {day:d.getUTCDay(),min:d.getUTCHours()*60+d.getUTCMinutes()};}
-const ORDER_ALWAYS=true;   // true = заказы принимаются в любое время; false = по расписанию выше
 function orderOpen(){
- if(ORDER_ALWAYS)return {open:true,msg:"🟢 Принимаем заказы в любое время",next:""};
  const n=mskNow(),inDay=ORDER_DAYS.indexOf(n.day)>=0;
  if(inDay&&n.min>=ORDER_FROM&&n.min<ORDER_TO)return {open:true,msg:"🟢 Принимаем заказы до 20:00 (МСК)",next:""};
  let next;
@@ -656,11 +653,11 @@ function orderOpen(){
  else{let k=1;while(k<=7&&ORDER_DAYS.indexOf((n.day+k)%7)<0)k++;next=k==1?"завтра в 16:00":["в воскресенье","в понедельник","во вторник","в среду","в четверг","в пятницу","в субботу"][(n.day+k)%7]+" в 16:00";}
  return {open:false,next:next,msg:"Заказы принимаем Пн–Пт с 16:00 до 20:00 по МСК. Сейчас закрыто, следующий приём "+next+". Меню можно смотреть и сейчас."};
 }
-function graceOpen(){if(ORDER_ALWAYS)return true;const n=mskNow();return ORDER_DAYS.indexOf(n.day)>=0&&n.min>=ORDER_FROM&&n.min<ORDER_TO+15;}
+function graceOpen(){const n=mskNow();return ORDER_DAYS.indexOf(n.day)>=0&&n.min>=ORDER_FROM&&n.min<ORDER_TO+15;}
 function openNow(){
  const o=orderOpen();
  $("open").textContent=o.open?o.msg:"Заказы: Пн–Пт 16:00–20:00 (МСК). Следующий приём "+o.next;
- const h=document.getElementById("hrs");if(h)h.textContent=o.open?"🟢 Заказы принимаем в любое время":"🕓 Пн–Пт 16:30–21:00 · каб. 404";
+ const h=document.getElementById("hrs");if(h)h.textContent=o.open?"🟢 Заказы до 20:00 (МСК)":"🕓 Пн–Пт 16:30–21:00 · каб. 404";
  $("shut").innerHTML=o.open?"":`<div>⏰ ${esc(o.msg)}</div>`;
 }
 document.querySelectorAll(".x").forEach(b=>b.onclick=()=>close(b.dataset.x));
