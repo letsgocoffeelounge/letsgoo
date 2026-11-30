@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Заказы — Let’s go Coffee Lounge</title>
+<title>Заказы — LET’S GO Кофейня</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Montserrat:wght@800;900&family=Nunito:wght@700;800&display=swap">
 <script src="config.js"></script>
 <style>
@@ -45,14 +45,23 @@ h2{margin:0 0 1.6vh;font:700 7vh/1 Caveat,cursive}
 .bar button{background:var(--caramel);color:#fff8ec;border:0;border-radius:1vh;padding:.7vh 1.4vw;font:800 2vh Nunito,sans-serif;cursor:pointer}
 .bar .err{color:#ffb4a0}
 @media (max-aspect-ratio:1/1){main{grid-template-columns:1fr}.list{grid-template-columns:repeat(auto-fill,minmax(28vw,1fr))}.logo{font-size:2.4vh}.cup{font-size:4vh}}
+.notice{background:var(--caramel);color:#fff8ec;font:800 3.1vh Nunito,Arial,sans-serif;text-align:center;padding:1.1vh 2vw;box-shadow:0 .6vh 1.6vh rgba(60,30,10,.25)}.notice b{color:var(--gold)}
+.flake{position:fixed;top:-4vh;z-index:1;pointer-events:none;color:#9cc9ee;text-shadow:0 0 .6vh rgba(255,255,255,.9);opacity:.8;animation:snow linear infinite}@keyframes snow{0%{transform:translate(0,0) rotate(0)}50%{transform:translate(3vw,55vh) rotate(120deg)}100%{transform:translate(-1vw,115vh) rotate(240deg)}}
+header{background:linear-gradient(180deg,#0a2f22,#0f4a36)}
+.bulb:nth-child(4n+1){background:#ff7a6b;box-shadow:0 0 1.2vh .5vh rgba(255,80,70,.7)}
+.bulb:nth-child(4n+3){background:#8be3a8;box-shadow:0 0 1.2vh .5vh rgba(80,220,140,.7)}
+.bulb:nth-child(4n){background:#bfe3ff;box-shadow:0 0 1.2vh .5vh rgba(150,200,255,.7)}
+.notice{background:#b83a3a}
+.sub{color:#f3dcb0}
 </style>
 </head>
 <body>
 <header>
  <div class="garland" id="gl"><svg viewBox="0 0 100 10" preserveAspectRatio="none"><path d="M0 1Q6.25 9 12.5 1T25 1T37.5 1T50 1T62.5 1T75 1T87.5 1T100 1"/></svg></div>
- <div class="brand"><div class="cup">☕<i></i><i></i><i></i></div><div><div class="logo">Let’s go Coffee Lounge</div><div class="sub">кофейня при студии танцев</div></div></div>
+ <div class="brand"><div class="cup">☕<i></i><i></i><i></i></div><div><div class="logo">LET’S GO Кофейня</div><div class="sub">при студии танцев</div></div></div>
  <div class="clock" id="clock"></div>
 </header>
+<div class="notice">☕ Чтобы забрать заказ, покажите бариста <b>чек об оплате</b> и <b>номер заказа</b></div>
 <main>
  <section class="cook"><h2>🔥 Готовится</h2><div class="list" id="cook"></div></section>
  <section class="rdy"><h2>✅ Готовы</h2><div class="list" id="rdy"></div></section>
@@ -91,8 +100,10 @@ async function load(){
  }catch(e){$("st").innerHTML='<span class="err">Нет связи с сервером, пробую снова…</span>';}
 }
 load();setInterval(load,4000);
+(function(){for(let i=0;i<12;i++){const l=document.createElement("span");l.className="flake";l.textContent=["❄","❅","❆"][i%3];l.style.left=(i*8.3+Math.random()*5)+"%";l.style.fontSize=(2+Math.random()*2.6)+"vh";l.style.animationDuration=(10+Math.random()*10)+"s";l.style.animationDelay=(-Math.random()*20)+"s";document.body.appendChild(l);}})();
 try{navigator.wakeLock&&navigator.wakeLock.request("screen").catch(function(){});}catch(e){}
 
+(function(){const n=new Date(Date.now()+3*3600e3),mo=n.getUTCMonth(),d=n.getUTCDate(),s=document.querySelector(".sub");if(s&&(mo==11||(mo==0&&d<=10)))s.textContent=mo==0?"С Новым годом! 🎄":"С наступающим Новым годом! 🎄";})();
 </script>
 </body>
 </html>
