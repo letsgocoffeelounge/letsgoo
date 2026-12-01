@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
-<title>Панель бариста — Let’s go</title>
+<title>Панель бариста — LET’S GO</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800&display=swap">
 <script src="config.js"></script>
 <style>
@@ -19,7 +19,7 @@ h2{font-size:20px;margin:18px 0 8px}
 .oh{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}.oh b{font-size:26px}.oh span{font-size:18px;font-weight:800}.oh small{color:#8a6a52;margin-left:auto}
 .ow{font-weight:800;margin:4px 0;color:#9a4a12}
 pre{margin:6px 0;font:600 15px/1.35 Nunito,Arial,sans-serif;white-space:pre-wrap}
-.ot{font-weight:800}.gift{background:#e5f6ec;color:#17573a;border-radius:8px;padding:2px 8px;font-weight:800}
+.ot{font-weight:800}.pay{margin:6px 0;background:#e3efff;color:#1c4f9c;border-radius:10px;padding:8px 10px;font-weight:800}.gift{background:#e5f6ec;color:#17573a;border-radius:8px;padding:2px 8px;font-weight:800}
 .on{margin-top:6px;background:#fff0d6;border-radius:10px;padding:6px 10px}
 .btns{display:flex;gap:8px;margin-top:10px}
 .btns button{flex:1;border:0;border-radius:12px;padding:12px;font:800 16px Nunito,Arial,sans-serif;background:#17573a;color:#fff}
@@ -27,16 +27,38 @@ pre{margin:6px 0;font:600 15px/1.35 Nunito,Arial,sans-serif;white-space:pre-wrap
 .btns button.alt{flex:none;background:#fbf1e1;color:#3b2418;border:1.5px solid #dcc1a0}
 input{width:100%;padding:12px;border:1.5px solid #dcc1a0;border-radius:12px;font:inherit;background:#fbf1e1;margin:8px 0}
 #login button{width:100%;padding:13px;border:0;border-radius:12px;background:#17573a;color:#fff;font:800 17px Nunito,Arial,sans-serif}
-.mut{color:#8a6a52;font-size:14px}.err{color:#c0322d;font-weight:800}
+.mut{color:#8a6a52;font-size:14px}.sum{background:#fbf1e1;border:1px solid #dcc1a0;border-radius:16px;padding:10px 14px;margin:10px 0 4px;box-shadow:0 4px 12px rgba(80,40,10,.10)}
+.sum summary{cursor:pointer;font-weight:800;font-size:17px;list-style:none}.sum summary::-webkit-details-marker{display:none}
+.sum[open] summary{margin-bottom:6px}
+.sumh{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.sumh select{border:1.5px solid #dcc1a0;border-radius:10px;padding:6px 8px;background:#fff8ec;font:700 14px Nunito,Arial,sans-serif;color:#3b2418}
+.sumbig{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;margin:6px 0 2px}.sumbig b{font-size:30px;color:#17573a;white-space:nowrap}.sumbig small{color:#8a6a52;font-weight:700}
+.sumgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.sumgrid div{background:#f3e3cb;border-radius:12px;padding:8px 10px}.sumgrid small{display:block;color:#8a6a52;font-size:12px;font-weight:700}.sumgrid b{font-size:16px}
+.sumbtn{margin-top:10px;width:100%;border:1.5px solid #dcc1a0;border-radius:12px;padding:10px;background:transparent;font:800 14px Nunito,Arial,sans-serif;color:#3b2418}
+.weakbox{background:#fff0d6;border-left:6px solid #c26a0e;border-radius:12px;padding:10px 12px;font-weight:800;margin:6px 0}.err{color:#c0322d;font-weight:800}
 </style>
 </head>
 <body>
-<header><span>☕ Панель бариста</span><button id="snd" aria-label="Звук">🔕</button></header>
+<header><span>☕ Панель бариста</span><span><button id="out" aria-label="Выйти">Выйти</button> <button id="snd" aria-label="Звук">🔕</button></span></header>
 <div id="login" hidden><h2>Введите пароль</h2><input id="key" type="password" autocomplete="current-password" placeholder="Пароль бариста"><button id="go">Войти</button><p class="err" id="err"></p></div>
 <main id="app" hidden>
+ <div id="weak" class="weakbox" hidden>⚠️ Пароль слишком простой. Замени его на длинный (от 10 символов) в Google Apps Script (строка SECRET) и обнови развёртывание.</div>
+ <details class="sum" id="sum" hidden>
+  <summary id="sumline">💰 Сводка за день</summary>
+  <div class="sumh"><span class="mut">Выбери день</span><select id="sday" aria-label="День"></select></div>
+  <div class="sumbig"><b id="sTotal">0 ₽</b><small id="sCnt"></small></div>
+  <div class="sumgrid">
+   <div><small>Выдано</small><b id="sDone">—</b></div>
+   <div><small>Готовится / готово</small><b id="sAct">—</b></div>
+   <div><small>Ждут проверки оплаты</small><b id="sNew">—</b></div>
+   <div><small>Отказано / отменено</small><b id="sDecl">—</b></div>
+  </div>
+  <p class="mut" style="margin:8px 0 0">В выручку входят принятые заказы (оплата подтверждена). Если гость уже заплатил, а заказ отменили, верни деньги вручную.</p>
+  <button class="sumbtn" id="scopy">📋 Скопировать сводку</button>
+ </details>
  <h2>🆕 Новые заказы <span id="c0" class="mut"></span></h2><div id="nw"></div>
  <h2>🔥 Готовится <span id="c1" class="mut"></span></h2><div id="cook"></div>
- <h2>✅ Готовы, ждут гостя <span id="c2" class="mut"></span></h2><div id="rdy"></div>
+ <h2>✅ Готовы, ждут гостя <span id="c2" class="mut"></span></h2><p class="mut" style="margin:-4px 0 8px">При выдаче попроси гостя показать чек об оплате и номер заказа.</p><div id="rdy"></div>
  <p class="mut" id="st"></p>
 </main>
 <script>
@@ -54,8 +76,8 @@ function card(o,isNew){
  return `<div class="oc ${ready?"rdy":""}${isNw?" nw":""}${isNew?" new":""}"><div class="oh"><b>№${esc(o.id)}</b><span>${esc(o.fullName||o.name)}</span><small>${ago(o.t)}</small></div>
  <div class="ow">🕓 ${esc(o.when)}</div><pre>${esc(o.items)}</pre>
  <div class="ot">${esc(o.total)} ₽${o.card?` · Карта: <span class="${String(o.card).indexOf("🎁")>-1?"gift":""}">${esc(o.card)}</span>`:""}</div>
- ${o.note?`<div class="on">💬 ${esc(o.note)}</div>`:""}
- <div class="btns">${isNw?`<button data-a="cooking" data-id="${esc(o.id)}">✅ Принять</button><button class="no" data-a="declined" data-id="${esc(o.id)}">❌ Отказаться</button>`:(ready?`<button data-a="done" data-id="${esc(o.id)}">📦 Выдан</button><button class="alt" data-a="cooking" data-id="${esc(o.id)}">↩ В готовку</button>`:`<button data-a="ready" data-id="${esc(o.id)}">✅ Готов</button><button class="no" data-a="declined" data-id="${esc(o.id)}">Отменить</button>`)}</div></div>`;
+ ${o.pay?`<div class="pay">${esc(o.pay)}</div>`:""}${o.note?`<div class="on">💬 ${esc(o.note)}</div>`:""}
+ <div class="btns">${isNw?(o.pay?`<button data-a="cooking" data-id="${esc(o.id)}">✅ Оплата пришла — принять</button><button class="no" data-a="declined" data-id="${esc(o.id)}">❌ Оплаты нет</button>`:`<button data-a="cooking" data-id="${esc(o.id)}">✅ Принять</button><button class="no" data-a="declined" data-id="${esc(o.id)}">❌ Отказаться</button>`):(ready?`<button data-a="done" data-id="${esc(o.id)}">📦 Выдан</button><button class="alt" data-a="cooking" data-id="${esc(o.id)}">↩ В готовку</button>`:`<button data-a="ready" data-id="${esc(o.id)}">✅ Готов</button><button class="no" data-a="declined" data-id="${esc(o.id)}">Отменить</button>`)}</div></div>`;
 }
 function draw(){
  const fresh=new Set(orders.filter(o=>!known.has(o.id)).map(o=>o.id));
@@ -67,23 +89,49 @@ function draw(){
  if(!first&&fresh.size)beep();
  orders.forEach(o=>known.add(o.id));first=false;
 }
+let back=0;
+const rub=n=>(Number(n)||0).toLocaleString("ru-RU")+" ₽";
+const plural=n=>{const a=n%10,c=n%100;return n+" "+((a==1&&c!=11)?"заказ":((a>=2&&a<=4&&(c<10||c>=20))?"заказа":"заказов"));};
+const fmtDay=ms=>{const d=new Date(ms+3*3600e3);return String(d.getUTCDate()).padStart(2,"0")+"."+String(d.getUTCMonth()+1).padStart(2,"0");};
+const dayName=(i,ms)=>i==0?"Сегодня":i==1?"Вчера":fmtDay(ms);
+let lastSum=null;
+function drawSum(s){
+ if(!s){$("sum").hidden=true;return;}
+ lastSum=s;$("sum").hidden=false;
+ const todayStart=s.start+back*86400000,sel=$("sday");
+ if(!sel.options.length){for(let i=0;i<7;i++){const o=document.createElement("option");o.value=i;o.textContent=dayName(i,todayStart-i*86400000);sel.appendChild(o);}}
+ sel.value=String(back);
+ $("sumline").textContent="💰 "+dayName(back,s.start)+": "+rub(s.total)+" · "+plural(s.count);
+ $("sTotal").textContent=rub(s.total);$("sCnt").textContent=plural(s.count)+(s.count?" · средний чек "+rub(s.avg):"");
+ $("sDone").textContent=s.done.n+" · "+rub(s.done.s);$("sAct").textContent=s.active.n+" · "+rub(s.active.s);
+ $("sNew").textContent=s.fresh.n+" · "+rub(s.fresh.s);$("sDecl").textContent=s.declined.n+" · "+rub(s.declined.s);
+}
+$("sday").onchange=()=>{back=+$("sday").value;load();};
+$("scopy").onclick=async()=>{
+ const s=lastSum;if(!s)return;
+ const t="Сводка LET’S GO Кофейня, "+dayName(back,s.start)+" ("+fmtDay(s.start)+")\nВыручка: "+rub(s.total)+"\nЗаказов: "+s.count+" (средний чек "+rub(s.avg)+")\nВыдано: "+s.done.n+" на "+rub(s.done.s)+"\nГотовится/готово: "+s.active.n+" на "+rub(s.active.s)+"\nОплата не подтверждена: "+s.fresh.n+" на "+rub(s.fresh.s)+"\nОтказано/отменено: "+s.declined.n+" на "+rub(s.declined.s);
+ try{await navigator.clipboard.writeText(t);$("scopy").textContent="Скопировано ✓";}catch(e){$("scopy").textContent="Не получилось скопировать";}
+ setTimeout(()=>{$("scopy").textContent="📋 Скопировать сводку"},2500);
+};
 async function load(){
  if(!URL_){show(false);$("err").textContent="Адрес заказов не настроен (файл config.js)";return;}
  if(!key){show(false);return;}
  try{
-  const r=await (await fetch(URL_+(URL_.indexOf("?")>-1?"&":"?")+"key="+encodeURIComponent(key)+"&t="+Date.now(),{cache:"no-store"})).json();
-  if(!r.staff){key="";try{localStorage.removeItem("lg_key")}catch(e){}show(false);$("err").textContent="Неверный пароль";return;}
+  const r=await (await fetch(URL_+(URL_.indexOf("?")>-1?"&":"?")+"key="+encodeURIComponent(key)+"&back="+back+"&t="+Date.now(),{cache:"no-store"})).json();
+  if(!r.staff){key="";try{localStorage.removeItem("lg_key")}catch(e){}show(false);$("err").textContent=r.locked?"Слишком много неверных попыток. Подожди 10 минут.":"Неверный пароль";return;}
+  $("weak").hidden=!r.weak;drawSum(r.summary);
   orders=(r.orders||[]).filter(o=>o.status=="new"||o.status=="cooking"||o.status=="ready").sort((a,b)=>(+a.id)-(+b.id));show(true);draw();
   const d=new Date();$("st").textContent="Обновляется само · "+String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0")+":"+String(d.getSeconds()).padStart(2,"0");
  }catch(e){$("st").textContent="Нет связи, пробую снова…";}
 }
+$("out").onclick=()=>{key="";try{localStorage.removeItem("lg_key")}catch(e){}show(false);$("err").textContent="";$("key").value="";};
 $("go").onclick=()=>{key=$("key").value.trim();if(!key)return;try{localStorage.setItem("lg_key",key)}catch(e){}$("err").textContent="";load();};
 $("app").onclick=e=>{
  const a=e.target.dataset.a,id=e.target.dataset.id;if(!a||!id)return;
  let reason="";
  if(a=="declined"){
   const o0=orders.find(x=>x.id==id);
-  const ans=prompt("Причина отказа (гость её увидит):",o0&&o0.status=="new"?"Нет в наличии":"Не получилось приготовить");
+  const ans=prompt("Причина отказа (гость её увидит):",o0&&o0.status=="new"?(o0.pay?"Оплата не поступила":"Нет в наличии"):"Не получилось приготовить");
   if(ans===null)return;
   reason=ans.trim()||"Не можем приготовить";
  }
